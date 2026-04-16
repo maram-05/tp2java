@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Auteurs</title>
+</head>
+<body>
+
+<h2>Gestion des Auteurs</h2>
+
+<form th:action="@{/auteurs/add}" method="post">
+    <input type="text" name="nom" placeholder="Nom" required>
+    <input type="text" name="prenom" placeholder="Prénom" required>
+    <button type="submit">Ajouter</button>
+</form>
+
+<br>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Nom</th>
+        <th>Prénom</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:each="a : ${auteurs}">
+        <td th:text="${a.id}"></td>
+        <td th:text="${a.nom}"></td>
+        <td th:text="${a.prenom}"></td>
+        <td>
+            <a th:href="@{/auteurs/delete/{id}(id=${a.id})}">Supprimer</a>
+        </td>
+    </tr>
+</table>
+
+<br>
+<a href="/">⬅ Retour</a>
+
+</body>
+</html>

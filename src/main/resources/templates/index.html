@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Menu</title>
+    <style>
+        body { font-family: Arial; background: #f5f5f5; text-align: center; }
+        .box { background: white; padding: 20px; margin: 50px auto; width: 400px; border-radius: 10px; }
+        a { display: block; margin: 10px; padding: 10px; background: #007bff; color: white; text-decoration: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Gestion de la bibliothèque</h2>
+
+    <a th:href="@{/auteurs}">📚 Gérer les auteurs</a>
+    <a th:href="@{/livres}">📖 Gérer les livres</a>
+</div>
+
+</body>
+</html>

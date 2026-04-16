@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Livres</title>
+</head>
+<body>
+
+<h2>Gestion des Livres</h2>
+
+<form th:action="@{/livres/add}" method="post">
+    <input type="text" name="isbn" placeholder="ISBN" required>
+    <input type="text" name="titre" placeholder="Titre" required>
+    <input type="number" name="annee" placeholder="Année" required>
+
+    <!-- 🔥 choix de l'auteur -->
+    <select name="auteurId" required>
+        <option value="">-- Choisir Auteur --</option>
+        <option th:each="a : ${auteurs}"
+                th:value="${a.id}"
+                th:text="${a.nom + ' ' + a.prenom}">
+        </option>
+    </select>
+
+    <button type="submit">Ajouter</button>
+</form>
+
+<br>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>ISBN</th>
+        <th>Titre</th>
+        <th>Année</th>
+        <th>Auteur</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:each="l : ${livres}">
+        <td th:text="${l.id}"></td>
+        <td th:text="${l.isbn}"></td>
+        <td th:text="${l.titre}"></td>
+        <td th:text="${l.annee}"></td>
+        <td th:text="${l.auteur.nom + ' ' + l.auteur.prenom}"></td>
+        <td>
+            <a th:href="@{/livres/delete/{id}(id=${l.id})}">Supprimer</a>
+        </td>
+    </tr>
+</table>
+
+<br>
+<a href="/">⬅ Retour</a>
+
+</body>
+</html>
